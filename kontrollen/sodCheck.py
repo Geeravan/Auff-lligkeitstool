@@ -13,14 +13,25 @@ class SodCheck(ComplianceControl):
         super().__init__(f"{self.controlName}",f"{self.description}")
 
     def runControl(self):
+        col1, col2, col3 = st.columns([1, 1, 2])
         #Testdaten
-        df = pd.DataFrame({
-            "Priority": ["Hoch", "Medium", "Niedrig"],
-            "Count": [5, 15, 20]
+        dfcount = pd.DataFrame({
+            "Priority": ["JAP", "High", "Medium", "Low"],
+            "Count": [120, 50, 40, 20]
         }
         )
 
-        ChartFactory.show_pie_chart(df, names_col="Priority", values_col="Count")
+        dfpercent = pd.DataFrame({
+            "SoD-Einwertung": ["Ja","Nein"],
+            "Anzahl": [120, 50]
+        })
+
+
+        with col1:
+            ChartFactory.show_pie_chart(dfcount, names_col="Priority", values_col="Count")
+
+        with col2:
+            ChartFactory.show_bar_chart(dfpercent, x_col="SoD-Einwertung", y_col="Anzahl")
 
     def showControlDescription(self,controlName,description):
         st.write(f"**{controlName}**")

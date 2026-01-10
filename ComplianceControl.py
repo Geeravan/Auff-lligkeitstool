@@ -3,7 +3,7 @@ from abc import ABC , abstractmethod
 class ComplianceControl(ABC):
 
 
-    def __int__(self,controlName,description):
+    def __init__(self,controlName,description):
         self.controlName = controlName
         self.description = description
 

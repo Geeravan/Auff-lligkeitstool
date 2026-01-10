@@ -1,44 +1,43 @@
 import streamlit as st
+from kontrollen.sodCheck import SodCheck
+from kontrollen.identityCheck import IdentityCheck
+from kontrollen.inactiveAccounts import InactiveAccounts
 
-from kontrollen import (
-    sodCheck,
-    identityCheck,
-    inactiveAccounts,
-    kontrolle4,
-    kontrolle5
-)
-
+# Dictionary of our controls
+# defines which control is in usage right now
 APPS = {
-    "SoD-Ex-Ante Konflikte": sodCheck,
-    "Doppelte Identitäten": identityCheck,
-    "Inaktive Accounts": inactiveAccounts,
-    "TBD": kontrolle4,
-    "TBD2": kontrolle5,
+    "SoD-Ex-Ante Konflikte": SodCheck,
+    "Doppelte Identitäten": IdentityCheck,
+    "Inaktive Accounts": InactiveAccounts,
 }
 
 st.set_page_config(page_title="Control Center", layout="wide")
 
 st.title("Kontrollübersicht")
 
+# session state remembers which control is currently in use
 if "current_app" not in st.session_state:
     st.session_state.current_app = None
 
 st.divider()
 
-# Tabelle
-# 4 Spalten
+# table with 4 columns
 cols = st.columns(4)
 
-for i, (name, module) in enumerate(APPS.items()):
-    with cols[i % 4]:
+for i, name in enumerate(APPS.keys()):
+    with cols[i % 3]:
+        # click on button to start control
+        # ControlClass takes infromation from the dictionary
         if st.button(name, use_container_width=True):
-            st.session_state.current_app = module
+            ControlClass = APPS[name]
+            # Control Class Objekt is created and stored in session state
+            #init wird ausgeführt
+            st.session_state.current_app = ControlClass()
 
 st.divider()
 
-# einzelne Kontrollen zeigen lassen
 if st.session_state.current_app:
-    st.session_state.current_app.run()
+    st.session_state.current_app.runControl()
 else:
     st.info("Bitte eine Kontrolle auswählen")
     st.metric(label="Offene Auffälligkeiten gesamt", value=12, delta=-2)

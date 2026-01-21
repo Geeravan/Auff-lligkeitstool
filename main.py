@@ -1,7 +1,9 @@
 import streamlit as st
-from kontrollen.sodCheck import SodCheck
-from kontrollen.identityCheck import IdentityCheck
-from kontrollen.inactiveAccounts import InactiveAccounts
+from kontrollen.SodCheck import SodCheck
+from kontrollen.IdentityCheck import IdentityCheck
+from kontrollen.InactiveAccounts import InactiveAccounts
+from st_aggrid import AgGrid
+
 
 # Dictionary of our controls
 # defines which control is in usage right now

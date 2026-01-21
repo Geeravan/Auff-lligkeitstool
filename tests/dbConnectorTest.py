@@ -8,3 +8,4 @@ class TestDatabase(unittest.TestCase):
             self.assertIsNotNone(conn)
         except Exception as e:
             self.fail(f"Verbindung fehlgeschlagen: {e}")
+
